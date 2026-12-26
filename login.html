@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#100515" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Access Key · ReelLens</title>
+    <link rel="icon" href="/brand-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/login.css" />
+  </head>
+  <body>
+    <div class="bg-orbs" aria-hidden="true">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+    </div>
+
+    <main class="auth-shell">
+      <section class="login-card" aria-labelledby="brandTitle">
+        <div class="brand-block">
+          <div class="logo-wrap">
+            <img id="brandLogo" src="/brand-logo.svg" alt="Logo" width="76" height="76" />
+          </div>
+          <h1 id="brandTitle" class="brand-title">ReelLens</h1>
+          <p id="brandTagline" class="brand-tagline">Private reel insights &amp; analytics</p>
+        </div>
+
+        <div class="secure-pill">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="4" y="11" width="16" height="10" rx="2.5"></rect>
+            <path d="M8 11V8a4 4 0 0 1 8 0v3"></path>
+          </svg>
+          <span>Secure key access</span>
+        </div>
+
+        <form id="keyForm" novalidate autocomplete="off">
+          <label class="field-label" for="keyInput">Enter your access key</label>
+          <div class="input-shell">
+            <svg class="input-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="8" cy="15" r="4.5"></circle>
+              <path d="M11.2 11.8 20 3"></path>
+              <path d="M16.5 6.5l3 3"></path>
+            </svg>
+            <input
+              id="keyInput"
+              name="key"
+              type="text"
+              inputmode="text"
+              autocapitalize="characters"
+              autocomplete="one-time-code"
+              spellcheck="false"
+              placeholder="XXXX-XXXX-XXXX"
+              maxlength="14"
+              aria-describedby="keyHint formError"
+            />
+          </div>
+          <p id="keyHint" class="key-hint">One key works on one device. Don’t share your key.</p>
+          <div id="formError" class="form-error" role="alert" hidden></div>
+          <button id="submitBtn" type="submit" class="primary-btn">
+            <span class="btn-label">Unlock App</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <div class="divider"><span>Don’t have a key?</span></div>
+
+        <a id="telegramBtn" class="telegram-btn" href="https://t.me/your_channel" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d="M21.6 3.4 2.9 10.7c-1 .4-1 1.8.1 2.2l4.7 1.5 1.8 5.4c.3.9 1.5 1.1 2.1.4l2.5-2.7 4.7 3.5c.8.6 1.9.1 2.1-.9l3-14.6c.2-1.1-.9-2-2.3-1.5Zm-4.4 4.4-7.7 6.7c-.2.2-.3.4-.3.6l-.2 2.3-1.2-3.6 9.4-6Z"/>
+          </svg>
+          <span id="telegramLabel">Get a key on Telegram</span>
+          <svg class="ext-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7"></path>
+            <path d="M9 7h8v8"></path>
+          </svg>
+        </a>
+        <p id="telegramSub" class="telegram-sub">Contact admin to get your personal key.</p>
+
+        <div class="device-row" title="This device fingerprint is locked to your access key">
+          <span class="device-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="7" y="2.8" width="10" height="18.4" rx="2.4"></rect>
+              <path d="M11 18.4h2"></path>
+            </svg>
+          </span>
+          <span class="device-label">Device</span>
+          <span class="device-dot">·</span>
+          <span id="deviceFp" class="device-fp">DX-••••••••</span>
+          <button id="copyFpBtn" type="button" class="copy-fp" title="Copy device ID" aria-label="Copy device ID">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <footer class="auth-footer">
+        <span id="footerBrand">ReelLens</span> · Protected access · 1 key = 1 device
+      </footer>
+    </main>
+
+    <script src="/config.js"></script>
+    <script src="/supabase-adapter.js"></script>
+    <script src="/login.js" defer></script>
+  </body>
+</html>

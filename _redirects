@@ -1,0 +1,9 @@
+# Legacy local API paths must never silently serve the SPA HTML.
+/api/* 410
+
+# Explicit branded pages (static files take precedence over the SPA splat).
+/login /login.html 200
+/admin /admin.html 200
+
+# React SPA history fallback.
+/* /index.html 200

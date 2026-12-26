@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta name="theme-color" content="#ffffff" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Instagram" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script src="https://telegram.org/js/telegram-web-app.js?57"></script>
+    <title>ReelLens</title>
+    <meta name="description" content="Private reel insights & analytics." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/icon-512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@ReelLens" />
+    <meta name="twitter:image" content="/icon-512.png" />
+    <meta property="og:title" content="ReelLens" />
+    <meta name="twitter:title" content="ReelLens" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Grand+Hotel&display=swap" rel="stylesheet" />
+    <!-- Public Supabase config + Edge adapter + auth guard must precede the app bundle -->
+    <script src="/config.js"></script>
+    <script src="/supabase-adapter.js"></script>
+    <script src="/auth-guard.js"></script>
+    <script>
+      // Preview-only demo session so the main app UI renders without a live license key.
+      (function () {
+        if (!window.__REELLENS_APP__) return;
+        window.__REELLENS_APP__.setSession({
+          token: '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef',
+          keyHint: 'DEMO',
+          deviceFingerprint: 'preview-device',
+          loginAt: new Date().toISOString()
+        });
+        try { sessionStorage.setItem('darksidex_splash_shown', 'true'); } catch (e) {}
+
+        // Preview-only home feed cache (same shape as the scraper's discover payload).
+        var thumbs = ['/thumbnails/thumb-1.png', '/thumbnails/thumb-4.png', '/thumbnails/thumb-5.png', '/thumbnails/thumb-6.png'];
+        var names = ['leomessi', 'cristiano', 'virat.kohli', 'lelepons', 'mostlysane',
+          'jannatzubair29', 'anushkasen0408', 'bhuvan.bam22', 'avneetkaur_13', 'theclips.agency'];
+        var now = Math.floor(Date.now() / 1000);
+        var posts = [];
+        names.forEach(function (name, idx) {
+          for (var i = 0; i < 4; i++) {
+            posts.push({
+              id: name + '_p_' + i,
+              profile: {
+                username: name,
+                fullName: name.replace(/[._]/g, ' '),
+                avatar: idx % 3 === 0 ? '/profile-pic.png' : thumbs[idx % thumbs.length],
+                isVerified: idx < 4
+              },
+              caption: name + ' — post #' + (i + 1),
+              thumbnail: thumbs[(idx + i) % thumbs.length],
+              likes: 1200 + idx * 340 + i * 97,
+              comments: 24 + i * 7,
+              shares: 12 + i,
+              reposts: 5 + i,
+              views: 0,
+              takenAt: now - (idx * 13 + i) * 3600,
+              timeAgo: (idx * 13 + i) + 'h'
+            });
+          }
+        });
+        try {
+          localStorage.setItem('discover_feed_v8_global', JSON.stringify({
+            fetchedAt: Date.now(), posts: posts, reels: []
+          }));
+        } catch (e) {}
+      })();
+    </script>
+    <script type="importmap">{"imports":{"/assets/index-BGngCqsG.js":"/assets/index-ImgSize07.js","/assets/ReelInsightsScreen-BYrNgIlb.js":"/assets/ReelInsightsScreen-ImgSize07.js"}}</script>
+    <script type="module" crossorigin src="/assets/index-ImgSize07.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/react-vendor-D1vmx4fK.js">
+    <link rel="modulepreload" crossorigin href="/assets/radix-C00f4FfC.js">
+    <link rel="modulepreload" crossorigin href="/assets/recharts-CYj5RDfw.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-ImgSize02.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="/assets/graph-scrub-07.js"></script>
+    <script src="/assets/key-ui-11.js" defer></script>
+    <script src="/assets/perf-02.js" defer></script>
+    <style>
+      /* Preview-only: top wordmark 2px smaller */
+      .app-topbar button[aria-label="Connect Instagram account"] img { height: 28px !important; width: auto !important; }
+    </style>
+    <script src="/edit-feature.js" defer></script>
+  </body>
+</html>

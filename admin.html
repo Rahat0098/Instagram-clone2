@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0d0513" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Admin · ReelLens</title>
+    <link rel="icon" href="/brand-logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/admin.css" />
+  </head>
+  <body>
+    <!-- Admin login -->
+    <section id="loginView" class="admin-login" aria-labelledby="adminLoginTitle">
+      <div class="admin-login-card">
+        <div class="admin-logo">
+          <img id="loginLogo" src="/brand-logo.svg" alt="Logo" width="64" height="64" />
+        </div>
+        <h1 id="adminLoginTitle">Admin Panel</h1>
+        <p class="admin-login-sub">Manage app users, access keys, devices, logs and scraper API.</p>
+        <form id="adminLoginForm" autocomplete="off">
+          <label for="adminEmail">Admin email</label>
+          <input id="adminEmail" type="email" placeholder="you@example.com" autocomplete="username" required />
+          <label for="adminPassword">Password</label>
+          <input id="adminPassword" type="password" placeholder="Enter your password" autocomplete="current-password" required />
+          <div id="mfaStep" hidden>
+            <label for="adminMfaCode">Authenticator code (MFA)</label>
+            <input id="adminMfaCode" type="text" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" maxlength="8" />
+          </div>
+          <div id="adminLoginError" class="admin-error" role="alert" hidden></div>
+          <button id="adminLoginBtn" type="submit" class="btn btn-primary btn-block">Log in to Admin</button>
+        </form>
+        <div class="admin-login-links">
+          <button type="button" id="forgotPwBtn" class="link-btn">Forgot password?</button>
+          <span>·</span>
+          <a href="/login">Open app login</a>
+          <span>·</span>
+          <a href="/">Open app preview</a>
+        </div>
+        <p class="admin-login-sub" style="margin-top:14px;font-size:12px">Individual Supabase Auth accounts only. No shared admin password.</p>
+      </div>
+    </section>
+
+    <!-- Admin shell -->
+    <div id="adminView" class="admin-shell" hidden>
+      <aside class="sidebar">
+        <div class="side-brand">
+          <div class="side-logo"><img id="sideLogo" src="/brand-logo.svg" alt="Logo" width="38" height="38" /></div>
+          <div>
+            <strong id="sideBrandName">ReelLens</strong>
+            <span>Admin Panel</span>
+          </div>
+        </div>
+        <nav class="side-nav" aria-label="Admin sections">
+          <button type="button" class="nav-btn is-active" data-tab="dashboard">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.6"/><rect x="14" y="3" width="7" height="5" rx="1.6"/><rect x="14" y="12" width="7" height="9" rx="1.6"/><rect x="3" y="16" width="7" height="5" rx="1.6"/></svg>
+            Dashboard
+          </button>
+          <button type="button" class="nav-btn" data-tab="users">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            Users
+          </button>
+          <button type="button" class="nav-btn" data-tab="keys">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4.5"/><path d="M11.2 11.8 20 3"/><path d="M16.5 6.5l3 3"/></svg>
+            Keys
+          </button>
+          <button type="button" class="nav-btn" data-tab="devices">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M11 18.4h2"/></svg>
+            Devices
+          </button>
+          <button type="button" class="nav-btn" data-tab="logs">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+            Logs
+          </button>
+          <button type="button" class="nav-btn" data-tab="settings">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09a1.7 1.7 0 0 0-1.1-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09a1.7 1.7 0 0 0 1.55-1.1 1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34h.01a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87v.01a1.7 1.7 0 0 0 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1Z"/></svg>
+            API &amp; Settings
+          </button>
+        </nav>
+        <div class="side-footer">
+          <a href="/login" target="_blank" rel="noopener">App login page ↗</a>
+          <a href="/" target="_blank" rel="noopener">Open app preview ↗</a>
+          <button type="button" id="logoutBtn" class="logout-btn">Log out</button>
+        </div>
+      </aside>
+
+      <div class="main">
+        <header class="topbar">
+          <div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageSubtitle">Overview of your app access and API activity.</p>
+          </div>
+          <div class="topbar-actions">
+            <span id="adminIdentityChip" class="admin-chip">admin</span>
+            <button type="button" id="refreshBtn" class="btn btn-ghost">Refresh</button>
+          </div>
+        </header>
+
+        <div id="authNoticeBanner" class="banner warn" hidden>
+          <strong>Admin access:</strong>
+          <span id="authNoticeText"></span>
+        </div>
+
+        <main class="content">
+          <!-- Dashboard -->
+          <section class="tab-panel is-active" id="tab-dashboard">
+            <div class="stat-grid">
+              <div class="stat-card"><span>Total requests</span><strong id="statRequests">—</strong><small id="statRequestsToday">Today: —</small></div>
+              <div class="stat-card"><span>Active keys</span><strong id="statActiveKeys">—</strong><small id="statKeys">All keys: —</small></div>
+              <div class="stat-card"><span>Users</span><strong id="statUsers">—</strong><small>Registered app users</small></div>
+              <div class="stat-card"><span>Devices</span><strong id="statDevices">—</strong><small>Currently bound to keys</small></div>
+            </div>
+            <div class="quick-actions">
+              <button type="button" class="btn btn-primary" data-open="new-key">+ Create Key</button>
+              <button type="button" class="btn" data-open="new-user">+ Add User</button>
+              <button type="button" class="btn" data-goto="settings">API Settings</button>
+              <button type="button" class="btn" data-goto="logs">View Logs</button>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Top keys by requests</h2><span>Most active access keys</span></div>
+              <div class="table-wrap" id="topKeysTable"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h2>Recent activity</h2><span>Latest key logins and API calls</span></div>
+              <div class="table-wrap" id="recentLogsTable"></div>
+            </div>
+          </section>
+
+          <!-- Users -->
+          <section class="tab-panel" id="tab-users">
+            <div class="section-head">
+              <div><h2>Users</h2><p>People who receive access keys.</p></div>
+              <button type="button" class="btn btn-primary" data-open="new-user">+ Add User</button>
+            </div>
+            <div class="panel">
+              <div class="table-wrap" id="usersTable"></div>
+            </div>
+          </section>
+
+          <!-- Keys -->
+          <section class="tab-panel" id="tab-keys">
+            <div class="section-head">
+              <div><h2>Access Keys</h2><p>Each key is locked to one device by default (max devices can be changed).</p></div>
+              <button type="button" class="btn btn-primary" data-open="new-key">+ Create Key</button>
+            </div>
+            <div class="panel">
+              <div class="table-wrap" id="keysTable"></div>
+            </div>
+          </section>
+
+          <!-- Devices -->
+          <section class="tab-panel" id="tab-devices">
+            <div class="section-head">
+              <div><h2>Bound Devices</h2><p>Devices currently using a key. Unbind to let the key work on another device.</p></div>
+              <button type="button" class="btn" id="refreshDevicesBtn">Refresh</button>
+            </div>
+            <div class="panel">
+              <div class="table-wrap" id="devicesTable"></div>
+            </div>
+          </section>
+
+          <!-- Logs -->
+          <section class="tab-panel" id="tab-logs">
+            <div class="section-head">
+              <div><h2>Usage Logs</h2><p>Logins, failed attempts and scraper requests with device/IP details.</p></div>
+            </div>
+            <div class="filters">
+              <select id="logKeyFilter" aria-label="Filter logs by key">
+                <option value="">All keys</option>
+              </select>
+              <select id="logActionFilter" aria-label="Filter logs by action">
+                <option value="">All actions</option>
+                <option value="LOGIN">LOGIN</option>
+                <option value="AUTH_FAILED">AUTH_FAILED</option>
+                <option value="LOGOUT">LOGOUT</option>
+                <option value="SCRAPER">SCRAPER</option>
+                <option value="SCRAPER_DENIED">SCRAPER_DENIED</option>
+                <option value="ADMIN_RESET_DEVICES">ADMIN_RESET_DEVICES</option>
+              </select>
+              <button type="button" class="btn" id="applyLogFilter">Apply</button>
+              <span id="logsTotal" class="muted"></span>
+            </div>
+            <div class="panel">
+              <div class="table-wrap" id="logsTable"></div>
+            </div>
+          </section>
+
+          <!-- Settings -->
+          <section class="tab-panel" id="tab-settings">
+            <div class="settings-grid">
+              <form id="brandForm" class="panel form-panel">
+                <div class="panel-head"><h2>Brand &amp; Login Page</h2><span>Shown on the app login screen</span></div>
+                <label>Brand name
+                  <input id="brandNameInput" type="text" maxlength="60" placeholder="ReelLens" />
+                </label>
+                <label>Tagline
+                  <input id="brandTaglineInput" type="text" maxlength="140" placeholder="Private reel insights & analytics" />
+                </label>
+                <label>Telegram link or username
+                  <input id="telegramInput" type="text" placeholder="https://t.me/your_channel or @your_username" />
+                  <small>Both work: a channel link or an @username (saved as https://t.me/username).</small>
+                </label>
+                <label>Logo URL
+                  <input id="logoUrlInput" type="text" placeholder="/brand-logo.svg" />
+                  <small>Use a /path, https:// link, or upload a small PNG/SVG below.</small>
+                </label>
+                <div class="logo-upload-row">
+                  <div class="logo-preview"><img id="logoPreview" src="/brand-logo.svg" alt="Logo preview" /></div>
+                  <label class="file-label">Upload logo
+                    <input id="logoFileInput" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" />
+                  </label>
+                </div>
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Save brand settings</button>
+                </div>
+              </form>
+
+              <form id="apiForm" class="panel form-panel">
+                <div class="panel-head"><h2>Scraper API</h2><span>Server-side Edge Secrets — never stored in the browser</span></div>
+                <label>API mode
+                  <select id="apiModeInput">
+                    <option value="live">Live API (Edge Function proxy)</option>
+                    <option value="disabled">Disabled</option>
+                  </select>
+                  <small>Live forwards <code>/api/instagram-scraper</code> to the configured upstream using the operator key stored in Supabase Edge Secrets.</small>
+                </label>
+                <label>Upstream API base URL (read-only)
+                  <input id="apiBaseInput" type="text" readonly placeholder="Set via supabase secrets set SCRAP_API_BASE=..." />
+                  <small>Configured on the server with <code>SCRAP_API_BASE</code>.</small>
+                </label>
+                <label>Upstream API key (server secret)
+                  <input id="apiKeyInput" type="password" readonly autocomplete="off" placeholder="Set via supabase secrets set SCRAP_API_KEY=..." />
+                  <small id="apiKeyHint">No API key configured yet.</small>
+                </label>
+                <label>Scraper device fingerprint (read-only)
+                  <input id="scraperFpInput" type="text" readonly placeholder="Set via supabase secrets set SCRAP_DEVICE_FP=..." />
+                  <small>Sent as <code>x-device-fp</code>. Format: DX-XXXXXXXX.</small>
+                </label>
+                <div id="secretGuide" class="test-result" hidden></div>
+                <div class="form-actions wrap">
+                  <button type="submit" class="btn btn-primary">Save API mode</button>
+                  <button type="button" id="testApiBtn" class="btn">Test connection</button>
+                </div>
+                <div id="apiTestResult" class="test-result" hidden></div>
+              </form>
+
+              <form id="passwordForm" class="panel form-panel">
+                <div class="panel-head"><h2>Admin Account &amp; Security</h2><span>Individual Supabase Auth login, MFA-ready</span></div>
+                <label>New password
+                  <input id="newPwInput" type="password" autocomplete="new-password" minlength="8" required />
+                </label>
+                <label>Confirm new password
+                  <input id="confirmPwInput" type="password" autocomplete="new-password" minlength="8" required />
+                </label>
+                <div class="form-actions wrap">
+                  <button type="submit" class="btn btn-primary">Change password</button>
+                  <button type="button" id="logoutAllBtn" class="btn btn-danger-ghost">Log out all my sessions</button>
+                  <button type="button" id="enrollMfaBtn" class="btn">Enroll MFA (TOTP)</button>
+                </div>
+                <div id="mfaEnrollResult" class="test-result" hidden></div>
+              </form>
+
+              <section id="rolesPanel" class="panel form-panel" hidden>
+                <div class="panel-head"><h2>Admin Delegation</h2><span>Superadmin only · invite individual admins</span></div>
+                <form id="inviteForm">
+                  <div class="form-row">
+                    <label>Email<input id="inviteEmail" type="email" required placeholder="admin@example.com" /></label>
+                    <label>Role<select id="inviteRole"><option value="admin">admin</option><option value="superadmin">superadmin</option></select></label>
+                  </div>
+                  <div class="form-actions"><button type="submit" class="btn btn-primary">Send invite</button></div>
+                </form>
+                <div class="panel-head" style="margin-top:14px"><h2>Current admins</h2><span>No passwords or secrets shown</span></div>
+                <div id="rolesTable"></div>
+              </section>
+            </div>
+          </section>
+        </main>
+      </div>
+    </div>
+
+    <!-- Modal -->
+    <div id="modalRoot" class="modal-root" hidden>
+      <div class="modal-backdrop" data-close-modal></div>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-head">
+          <h2 id="modalTitle">Modal</h2>
+          <button type="button" class="icon-btn" data-close-modal aria-label="Close">×</button>
+        </div>
+        <div id="modalBody" class="modal-body"></div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+    <script src="/config.js"></script>
+    <script src="/supabase-adapter.js"></script>
+    <script src="/supabase-auth.js"></script>
+    <script src="/admin.js" defer></script>
+  </body>
+</html>
